@@ -1,0 +1,75 @@
+Sistema di gestione di un catalogo multimediale (libri, film, album musicali)
+
+Obiettivo generale
+Progettare e sviluppare un mini–progetto Java che dimostri l’applicazione
+integrata dei principali concetti OOP:
+ereditarietà, astrazione, polimorfismo, incapsulamento, interfacce, gestione delle eccezioni,
+utilizzo di Collection Framework e Stream API.
+
+Scenario
+Creare un catalogo che gestisca diversi tipi di contenuti multimediali.
+Ogni elemento del catalogo deve avere proprietà comuni (titolo, anno, autore)
+e proprietà specifiche in base alla tipologia.
+
+Le operazioni del catalogo devono includere ricerca, ordinamento, filtraggio e gestione sicura degli errori.
+
+Struttura OOP da implementare
+Definire una classe astratta MediaItem con:
+Attributi privati e incapsulati:
+    String titolo,
+    int anno,
+    String autore.
+Costruttore, getter/setter controllati (validazioni minime).
+Metodo astratto String getInfoDettagliata().            OK
+
+Creare tre classi derivate che estendono MediaItem:
+--> Libro (proprietà aggiuntive: numeroPagine, genere).
+--> Film (durata, regista, classificazione).
+--> AlbumMusicale (numeroTracce, etichetta).            OK
+
+Implementare un’interfaccia Ricercabile con:
+--> Metodo boolean matches(String query) usato per ricerche dinamiche.
+
+Implementazione polimorfica nelle classi figlie.
+Polimorfismo richiesto
+Creare una lista di MediaItem e popolarla con oggetti di tutte le sottoclassi. OK
+Invocare metodi polimorfici come getInfoDettagliata() senza conoscere il tipo specifico dell’oggetto. OK
+
+Usare matches() per ricerche generiche su tutti i tipi di media. OK
+
+Collection & Stream API
+
+Utilizzare List<MediaItem> come contenitore principale.
+
+Sfruttare Stream per:
+
+1 -> Filtrare contenuti tramite matches().  OK
+2 -> Ordinare per anno o titolo. OK
+3 -> Raggruppare i contenuti per autore. OK
+4 -> Creare statistiche (es. media degli anni di pubblicazione, totale degli elementi per tipo). OK
+
+Exception Handling
+- Creare una eccezione custom ElementoNonTrovatoException. OK
+- Lanciare l’eccezione quando una ricerca non produce risultati. OK
+- Gestire errori di input (es. anno < 0, durata < 0…) tramite IllegalArgumentException. OK
+
+Funzionalità richieste del programma
+
+--> Aggiungere nuovi elementi al catalogo tramite cicli e Java Faker. OK
+--> Cercare libri/film/album tramite una stringa generica. OK
+--> Filtrare elementi tramite Stream. OK
+--> Mostrare i dati con metodi polimorfici.
+--> Stampare statistiche numeriche.
+--> Gestire eccezioni in modo appropriato con messaggi chiari.
+
+Output atteso dal progetto
+
+--> Stampa del catalogo completo organizzati per tipo. OK
+--> Risultati delle ricerche. OK
+--> Ordinamenti applicati. OK
+--> Informazioni dettagliate dei singoli media. OK
+--> Gestione di un caso in cui l’eccezione custom viene lanciata. OK
+Extra
+--> Estensioni opzionali (per studenti più veloci)
+    --> Aggiungere una classe Catalogo con metodi dedicati di gestione.
+    --> Introdurre comparator personalizzati.
